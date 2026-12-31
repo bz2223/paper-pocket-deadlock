@@ -1,7 +1,7 @@
 // Paper Pocket installer. Built by build.py with the .NET Framework compiler (C# 5)
 using System; using System.Collections.Generic; using System.Diagnostics; using System.Drawing; using System.IO; using System.IO.Compression;
 using System.Reflection; using System.Security.Cryptography; using System.Text; using System.Text.RegularExpressions; using System.Threading; using System.Windows.Forms;
-[assembly: AssemblyTitle("Paper Pocket: skin for Pocket")][assembly: AssemblyVersion("14.0.0.0")]
+[assembly: AssemblyTitle("Paper Pocket: skin for Pocket")][assembly: AssemblyVersion("15.0.0.0")]
 
 class UserError : Exception { public UserError(string m) : base(m) { } }
 
@@ -164,7 +164,7 @@ class Win : Form
         Icon = new Icon(Core.Res("icon"));
         Controls.Add(new PictureBox { Image = Image.FromStream(Core.Res("art")), SizeMode = PictureBoxSizeMode.Zoom, Bounds = new Rectangle(0, 0, 230, 400) });
         Controls.Add(new Label { Text = "Бумажный Покет", Font = new Font("Segoe UI Semibold", 20f), Bounds = new Rectangle(250, 18, 440, 42) });
-        Controls.Add(new Label { Text = "Скин на Покета для Deadlock, версия 14", ForeColor = Color.FromArgb(190, 178, 172), Bounds = new Rectangle(253, 60, 430, 24) });
+        Controls.Add(new Label { Text = "Скин на Покета для Deadlock, версия 15", ForeColor = Color.FromArgb(190, 178, 172), Bounds = new Rectangle(253, 60, 430, 24) });
         Controls.Add(new Label { Text = "Папка игры", Bounds = new Rectangle(253, 100, 300, 22) });
         path.SetBounds(255, 124, 325, 26); path.BackColor = PANEL; path.ForeColor = FG; path.BorderStyle = BorderStyle.FixedSingle; Controls.Add(path);
         Style(pick, "Обзор", 590, 123, 90, 27, PANEL).Click += delegate { using (var d = new FolderBrowserDialog { Description = "Выбери папку Deadlock", SelectedPath = path.Text }) if (d.ShowDialog(this) == DialogResult.OK) path.Text = d.SelectedPath; };
